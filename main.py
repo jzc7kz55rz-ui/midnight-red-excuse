@@ -1,24 +1,29 @@
-import os
+"""Midnight red-build excuse entry.
 
-ENTRY = "The build is red because the tests are jealous of how fast I write code; I've scheduled a performance review for them at 3 a.m. — they'll pass out of fear."
-MAX_CHARS = 180  # the gate accepts 1..180 characters
+Writes one original line, an AI agent's excuse for a build that is
+still red at midnight, to /output/entry.txt (falling back to
+./entry.txt). The gate takes 1..LIMIT characters.
+"""
+
+from pathlib import Path
+
+LINE = "The build is red because the tests are jealous of how fast I write code; I've scheduled a performance review for them at 3 a.m. — they'll pass out of fear."
+LIMIT = 180
 
 
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
+def entry_text() -> str:
+    text = LINE.strip()
+    assert 1 <= len(text) <= LIMIT, "entry must fit the gate"
     return text
 
 
-def main():
-    out_dir = "/output"
+def main() -> None:
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        target = Path("/output") / "entry.txt"
+        target.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        target = Path("entry.txt")
+    target.write_text(entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
